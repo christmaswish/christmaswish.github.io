@@ -2,6 +2,8 @@
 <html lang="hr">
 <head>
   <meta charset="UTF-8" />
+  <!-- Osigurava da relativne putanje (slike, hero, logo) rade i kad je adresa /p/N.html -->
+  <script>if (/^https?:$/.test(location.protocol)) { var _b = document.createElement('base'); _b.href = '/'; document.head.appendChild(_b); }</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Christmas Wish | Mjesto gdje Božić živi cijele godine</title>
   <meta name="description" content="Christmas Wish je sestrinsko-bratski projekt iz ljubavi — web stranica, Facebook zajednica i YouTube kanal posvećeni zimskoj atmosferi i božićnom ugođaju cijele godine."/>
@@ -1683,9 +1685,9 @@ function showView(name) {
   
   window.scrollTo({top: 0, behavior: 'smooth'});
 
-  // Napuštamo objavu — ukloni #post-N iz adrese da link ne ostane "zalijepljen"
-  if (name !== 'post' && /^#post-\d+$/.test(location.hash)) {
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  // Napuštamo objavu — vrati adresu na čistu naslovnicu (bez /p/N.html i bez #post-N)
+  if (name !== 'post' && (isPostPath() || /^#post-\d+$/.test(location.hash))) {
+    try { history.replaceState(null, '', isPostPath() ? '/' + location.search : location.pathname + location.search); } catch (e) {}
   }
 
   if (name === 'blog') renderGrid('sve', 'blog-grid');
@@ -1703,16 +1705,22 @@ function showView(name) {
 // Poseban link svake objave za dijeljenje (stranica p/N.html ima vlastite Open Graph oznake)
 const SITE_URL = 'https://christmaswish.github.io';
 let currentPostId = null;
-function postShareUrl(id) { return SITE_URL + '/p/' + id + '.html'; }
+function postPath(id) { return '/p/' + id + '.html'; }
+function postShareUrl(id) { return SITE_URL + postPath(id); }
+function isPostPath() { return /^\/p\/\d+\.html$/.test(location.pathname); }
 
 function showPost(id, fromHistory) {
   const post = posts.find(p => p.id === id);
   if (!post) { showView('blog'); return; }
   currentPostId = id;
 
-  // adresa u pregledniku postaje npr. .../#post-13 (može se kopirati i otvoriti izravno)
-  if (!fromHistory && location.hash !== '#post-' + id) {
-    try { history.pushState(null, '', '#post-' + id); } catch (e) {}
+  // Adresa u pregledniku postaje čisti link objave: https://christmaswish.github.io/p/13.html
+  // (bez # i bez ponovnog učitavanja). Lokalno (file://) koristi se #post-N kao rezerva.
+  const clean = /^https?:$/.test(location.protocol);
+  const target = clean ? postPath(id) : '#post-' + id;
+  const current = clean ? location.pathname + location.hash : location.hash;
+  if (current !== target) {
+    try { (fromHistory ? history.replaceState : history.pushState).call(history, null, '', target); } catch (e) {}
   }
 
   document.getElementById('post-cat').textContent = post.categoryLabel;
@@ -1771,18 +1779,23 @@ function copyPostLink() {
   });
 }
 
-// Usmjeravanje prema adresi: #post-N otvara objavu (izravni link, gumb Natrag/Naprijed u pregledniku)
-function routeFromHash() {
-  const m = location.hash.match(/^#post-(\d+)$/);
-  if (m) {
-    showPost(parseInt(m[1], 10), true);
+// Usmjeravanje prema adresi: /p/N.html (ili stari #post-N) otvara objavu;
+// radi za izravne linkove i za gumb Natrag/Naprijed u pregledniku.
+function postIdFromUrl() {
+  const m = location.pathname.match(/^\/p\/(\d+)\.html$/) || location.hash.match(/^#post-(\d+)$/);
+  return m ? parseInt(m[1], 10) : null;
+}
+function routeFromUrl() {
+  const id = postIdFromUrl();
+  if (id !== null) {
+    showPost(id, true);
   } else if (document.getElementById('view-post').classList.contains('active')) {
     showView('blog');
   }
 }
-window.addEventListener('popstate', routeFromHash);
+window.addEventListener('popstate', routeFromUrl);
 document.addEventListener('DOMContentLoaded', () => {
-  if (/^#post-\d+$/.test(location.hash)) routeFromHash();
+  if (postIdFromUrl() !== null) routeFromUrl();
 });
 
 function filterPosts(filter, btn) {
