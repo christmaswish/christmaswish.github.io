@@ -724,6 +724,14 @@
       background: rgba(4, 8, 6, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
     #advent-modal.open { display: flex; }
+    .advent-modal-card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; }
+    .advent-modal-card.has-photo::before { display: none; }
+    .advent-modal-photo { margin-top: 20px; text-align: center; }
+    .advent-modal-photo[hidden] { display: none; }
+    .advent-modal-photo img { display: block; width: 100%; max-height: 34vh; object-fit: contain; border-radius: 10px; border: 1px solid rgba(203, 180, 127, .3); background: rgba(0, 0, 0, .25); }
+    .advent-modal-photo .adv-dl { display: inline-block; margin-top: 14px; padding: 11px 26px; border: 1px solid rgba(203, 180, 127, .5); border-radius: 30px; color: var(--gold-light); text-decoration: none; font-family: 'Jost', sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; transition: background .3s, color .3s; }
+    .advent-modal-photo .adv-dl:hover { background: var(--gold-light); color: #0c130e; }
+    .advent-modal-photo small { display: block; margin-top: 10px; font-size: .7rem; line-height: 1.5; color: rgba(246, 241, 231, .5); }
     .advent-modal-card {
       position: relative; width: min(520px, 100%); border-radius: 18px; padding: 42px 34px 30px;
       background: linear-gradient(165deg, #16281e 0%, #0b1710 60%, #140b0b 100%);
@@ -1593,6 +1601,11 @@ footer { border-top: 1px solid var(--line-soft); }
       <span class="advent-modal-fact-label" id="advent-modal-fact-label">Zanimljivost</span>
       <p id="advent-modal-fact"></p>
     </div>
+    <div class="advent-modal-photo" id="advent-modal-photo" hidden>
+      <img id="advent-modal-img" alt="" decoding="async">
+      <a class="adv-dl" id="advent-modal-download" download></a>
+      <small id="advent-modal-photo-hint"></small>
+    </div>
     <div class="advent-modal-actions">
       <span class="advent-modal-sign">S ljubavlju, <em>Christmas Wish</em></span>
       <button type="button" class="view-all-btn light" id="advent-modal-next">Sljedeći prozorčić</button>
@@ -2429,6 +2442,45 @@ const ADVENT_DAYS = [
 
   let currentDay = 0;
 
+  // FOTOGRAFIJA ZA PREUZIMANJE — stavi je u mapu slike/advent/ pod imenom dan-1.jpg ... dan-24.jpg
+  // (može i .png). Prozorčić bez fotografije ostaje samo s tekstom, bez ikakve greške.
+  const PHOTO_DIR = 'slike/advent/';
+  const PHOTO_EXT = ['jpg', 'png'];
+  const photoWrap = document.getElementById('advent-modal-photo');
+  const photoImg = document.getElementById('advent-modal-img');
+  const photoDl = document.getElementById('advent-modal-download');
+  const photoHint = document.getElementById('advent-modal-photo-hint');
+  let photoToken = 0;
+
+  function loadPhoto(day) {
+    if (!photoWrap) return;
+    const token = ++photoToken;
+    photoWrap.hidden = true;
+    modal.querySelector('.advent-modal-card').classList.remove('has-photo');
+    photoImg.removeAttribute('src');
+    let i = 0;
+    const tryNext = () => {
+      if (token !== photoToken || i >= PHOTO_EXT.length) return;
+      const ext = PHOTO_EXT[i++];
+      const url = PHOTO_DIR + 'dan-' + day + '.' + ext;
+      const probe = new Image();
+      probe.onload = () => {
+        if (token !== photoToken) return;
+        photoImg.src = url;
+        photoImg.alt = t('Fotografija za ' + dayLabel(day), 'Photo for ' + dayLabel(day));
+        photoDl.href = url;
+        photoDl.setAttribute('download', 'christmas-wish-prosinac-' + day + '.' + ext);
+        photoDl.textContent = t('Preuzmi fotografiju', 'Download photo');
+        photoHint.textContent = t('Na iPhoneu: drži prst na slici i odaberi „Dodaj u Fotografije“.', 'On iPhone: press and hold the image and choose “Add to Photos”.');
+        photoWrap.hidden = false;
+        modal.querySelector('.advent-modal-card').classList.add('has-photo');
+      };
+      probe.onerror = tryNext;
+      probe.src = url;
+    };
+    tryNext();
+  }
+
   function openDay(day, trigger) {
     const entry = ADVENT_DAYS[day - 1];
     if (!entry) return;
@@ -2444,6 +2496,7 @@ const ADVENT_DAYS = [
       nextBtn.dataset.mode = canGoNext ? 'next' : 'close';
       nextBtn.textContent = canGoNext ? t('Sljedeći prozorčić', 'Next door') : t('Zatvori', 'Close');
     }
+    loadPhoto(day);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
