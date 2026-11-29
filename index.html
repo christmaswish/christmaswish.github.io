@@ -1682,7 +1682,12 @@ function showView(name) {
   if (navEl) navEl.classList.add('active');
   
   window.scrollTo({top: 0, behavior: 'smooth'});
-  
+
+  // Napuštamo objavu — ukloni #post-N iz adrese da link ne ostane "zalijepljen"
+  if (name !== 'post' && /^#post-\d+$/.test(location.hash)) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
   if (name === 'blog') renderGrid('sve', 'blog-grid');
   
   if (name === 'live') {
@@ -1695,8 +1700,21 @@ function showView(name) {
   if (window.initObserver) window.initObserver();
 }
 
-function showPost(id) {
+// Poseban link svake objave za dijeljenje (stranica p/N.html ima vlastite Open Graph oznake)
+const SITE_URL = 'https://christmaswish.github.io';
+let currentPostId = null;
+function postShareUrl(id) { return SITE_URL + '/p/' + id + '.html'; }
+
+function showPost(id, fromHistory) {
   const post = posts.find(p => p.id === id);
+  if (!post) { showView('blog'); return; }
+  currentPostId = id;
+
+  // adresa u pregledniku postaje npr. .../#post-13 (može se kopirati i otvoriti izravno)
+  if (!fromHistory && location.hash !== '#post-' + id) {
+    try { history.pushState(null, '', '#post-' + id); } catch (e) {}
+  }
+
   document.getElementById('post-cat').textContent = post.categoryLabel;
   document.getElementById('post-date').textContent = post.date;
   document.getElementById('post-title').textContent = post.title;
@@ -1724,7 +1742,7 @@ function showPost(id) {
   }
 
   // SHARE GUMBI
-  const postUrl = encodeURIComponent(window.location.href + '#post-' + id);
+  const postUrl = encodeURIComponent(postShareUrl(id));
   const postTitle = encodeURIComponent(post.title);
   document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + postUrl;
   document.getElementById('share-wa').href = 'https://api.whatsapp.com/send?text=' + postTitle + '%20' + postUrl;
@@ -1743,7 +1761,8 @@ function showPost(id) {
 }
 
 function copyPostLink() {
-  navigator.clipboard.writeText(window.location.href).then(() => {
+  const link = currentPostId ? postShareUrl(currentPostId) : window.location.href;
+  navigator.clipboard.writeText(link).then(() => {
     const btn = document.getElementById('share-copy');
     btn.textContent = '✓ Kopirano!';
     setTimeout(() => {
@@ -1751,6 +1770,20 @@ function copyPostLink() {
     }, 2000);
   });
 }
+
+// Usmjeravanje prema adresi: #post-N otvara objavu (izravni link, gumb Natrag/Naprijed u pregledniku)
+function routeFromHash() {
+  const m = location.hash.match(/^#post-(\d+)$/);
+  if (m) {
+    showPost(parseInt(m[1], 10), true);
+  } else if (document.getElementById('view-post').classList.contains('active')) {
+    showView('blog');
+  }
+}
+window.addEventListener('popstate', routeFromHash);
+document.addEventListener('DOMContentLoaded', () => {
+  if (/^#post-\d+$/.test(location.hash)) routeFromHash();
+});
 
 function filterPosts(filter, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
