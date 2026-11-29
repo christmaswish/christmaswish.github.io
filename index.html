@@ -449,6 +449,7 @@
     .blog-card-date { font-size: 0.7rem; letter-spacing: 2px; color: rgba(255,255,255,0.7); text-transform: uppercase; font-weight: 600; }
     .blog-card-title { font-family: 'Cormorant Garamond', serif; font-weight:600; font-size: 1.6rem; color: var(--white); line-height: 1.3; margin-bottom: 0; transition: color 0.3s; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
     .blog-card:hover .blog-card-title { color: var(--gold-light); }
+    .blog-card-title a { color: inherit; text-decoration: none; }
     .blog-card-excerpt-wrapper { height: 0; opacity: 0; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); margin-top: 0; }
     .blog-card:hover .blog-card-excerpt-wrapper { height: 65px; opacity: 1; margin-top: 12px; }
     .blog-card-excerpt { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.6; font-weight: 300; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1281,14 +1282,14 @@ footer { border-top: 1px solid var(--line-soft); }
 
 <nav>
   <ul>
-    <li><a onclick="showView('home')" id="nav-home" class="active" role="button" tabindex="0" data-hr="Naslovna" data-en="Home">Naslovna</a></li>
-    <li><a onclick="showView('advent')" id="nav-advent" role="button" tabindex="0" data-hr="Adventski kalendar" data-en="Advent calendar">Adventski kalendar</a></li>
-    <li><a onclick="showView('blog')" id="nav-blog" role="button" tabindex="0" data-hr="Blog" data-en="Blog">Blog</a></li>
+    <li><a onclick="showView('home')" id="nav-home" data-path="" class="active" role="button" tabindex="0" data-hr="Naslovna" data-en="Home">Naslovna</a></li>
+    <li><a onclick="showView('advent')" id="nav-advent" data-path="adventski-kalendar" role="button" tabindex="0" data-hr="Adventski kalendar" data-en="Advent calendar">Adventski kalendar</a></li>
+    <li><a onclick="showView('blog')" id="nav-blog" data-path="blog" role="button" tabindex="0" data-hr="Blog" data-en="Blog">Blog</a></li>
 
-    <li><a onclick="showView('video')" id="nav-video" role="button" tabindex="0" data-hr="Video" data-en="Video">Video</a></li>
-    <li><a onclick="showView('live')" id="nav-live" role="button" tabindex="0" data-hr="Live Santa Clause Village" data-en="Live Santa Clause Village">Live Santa Clause Village</a></li>
-    <li><a onclick="showView('galerija')" id="nav-galerija" role="button" tabindex="0" data-hr="Galerija" data-en="Gallery">Galerija</a></li>
-    <li><a onclick="showView('novosti')" id="nav-novosti" role="button" tabindex="0" data-hr="Novosti" data-en="News">Novosti s fejsa</a></li>
+    <li><a onclick="showView('video')" id="nav-video" data-path="video" role="button" tabindex="0" data-hr="Video" data-en="Video">Video</a></li>
+    <li><a onclick="showView('live')" id="nav-live" data-path="live-santa-clause-village" role="button" tabindex="0" data-hr="Live Santa Clause Village" data-en="Live Santa Clause Village">Live Santa Clause Village</a></li>
+    <li><a onclick="showView('galerija')" id="nav-galerija" data-path="galerija" role="button" tabindex="0" data-hr="Galerija" data-en="Gallery">Galerija</a></li>
+    <li><a onclick="showView('novosti')" id="nav-novosti" data-path="novosti" role="button" tabindex="0" data-hr="Novosti" data-en="News">Novosti s fejsa</a></li>
     <li><a onclick="showView('home'); setTimeout(()=>document.getElementById('kontakt').scrollIntoView({behavior:'smooth'}),100)" data-hr="Kontakt" data-en="Contact">Kontakt</a></li>
   </ul>
 </nav>
@@ -1417,9 +1418,9 @@ footer { border-top: 1px solid var(--line-soft); }
     <p data-hr="Ovdje donosimo našu zbirku zimskih ugođaja s našeg YouTube kanala." data-en="Here we bring our collection of winter atmospheres from our YouTube channel.">Ovdje donosimo našu zbirku zimskih ugođaja s našeg YouTube kanala.</p>
   </div>
   <div class="filter-bar scroll-reveal">
-    <button class="filter-btn active" onclick="filterVideos('sve', this)" data-hr="Sve" data-en="All">Sve</button>
-    <button class="filter-btn" onclick="filterVideos('video', this)" data-hr="Video" data-en="Video">Video</button>
-    <button class="filter-btn" onclick="filterVideos('shorts', this)" data-hr="Shorts" data-en="Shorts">Shorts</button>
+    <button class="filter-btn active" onclick="filterVideos('sve', this)" data-filter="sve" data-hr="Sve" data-en="All">Sve</button>
+    <button class="filter-btn" onclick="filterVideos('video', this)" data-filter="video" data-hr="Video" data-en="Video">Video</button>
+    <button class="filter-btn" onclick="filterVideos('shorts', this)" data-filter="shorts" data-hr="Shorts" data-en="Shorts">Shorts</button>
   </div>
   <section class="gallery-section scroll-reveal" style="padding-top: 50px;">
     <div class="home-video-grid" id="all-video-grid" style="margin-bottom: 40px;">
@@ -1454,10 +1455,10 @@ footer { border-top: 1px solid var(--line-soft); }
   <section class="gallery-section scroll-reveal" style="padding-top: 20px;">
     
     <div class="filter-bar scroll-reveal">
-      <button class="filter-btn active" onclick="filterGallery('sve', this)" data-hr="Sve fotografije" data-en="All photos">Sve fotografije</button>
-      <button class="filter-btn" onclick="filterGallery('glavne', this)" data-hr="Glavne fotografije" data-en="Main photos">Glavne fotografije</button>
-      <button class="filter-btn" onclick="filterGallery('bozicne', this)" data-hr="Božićne fotografije" data-en="Christmas photos">Božićne fotografije</button>
-      <button class="filter-btn" onclick="filterGallery('zimske', this)" data-hr="Zimske fotografije" data-en="Winter photos">Zimske fotografije</button>
+      <button class="filter-btn active" onclick="filterGallery('sve', this)" data-filter="sve" data-hr="Sve fotografije" data-en="All photos">Sve fotografije</button>
+      <button class="filter-btn" onclick="filterGallery('glavne', this)" data-filter="glavne" data-hr="Glavne fotografije" data-en="Main photos">Glavne fotografije</button>
+      <button class="filter-btn" onclick="filterGallery('bozicne', this)" data-filter="bozicne" data-hr="Božićne fotografije" data-en="Christmas photos">Božićne fotografije</button>
+      <button class="filter-btn" onclick="filterGallery('zimske', this)" data-filter="zimske" data-hr="Zimske fotografije" data-en="Winter photos">Zimske fotografije</button>
     </div>
 
     <div class="gallery-grid" id="full-gallery-grid">
@@ -1502,11 +1503,11 @@ footer { border-top: 1px solid var(--line-soft); }
     <p data-hr="Priče, razmišljanja i uspomene o Božiću, zimi i svemu što dolazi s prvim pahuljama." data-en="Stories, thoughts and memories about Christmas, winter and everything that comes with the first snowflakes.">Priče, razmišljanja i uspomene o Božiću, zimi i svemu što dolazi s prvim pahuljama.</p>
   </div>
   <div class="filter-bar scroll-reveal">
-    <button class="filter-btn active" onclick="filterPosts('sve', this)" data-hr="Sve" data-en="All">Sve</button>
-    <button class="filter-btn" onclick="filterPosts('tradicija', this)" data-hr="Tradicija" data-en="Tradition">Tradicija</button>
-    <button class="filter-btn" onclick="filterPosts('atmosfera', this)" data-hr="Atmosfera" data-en="Atmosphere">Atmosfera</button>
-    <button class="filter-btn" onclick="filterPosts('recepti', this)" data-hr="Recepti" data-en="Recipes">Recepti</button>
-    <button class="filter-btn" onclick="filterPosts('uspomene', this)" data-hr="Uspomene" data-en="Memories">Uspomene</button>
+    <button class="filter-btn active" onclick="filterPosts('sve', this)" data-filter="sve" data-hr="Sve" data-en="All">Sve</button>
+    <button class="filter-btn" onclick="filterPosts('tradicija', this)" data-filter="tradicija" data-hr="Tradicija" data-en="Tradition">Tradicija</button>
+    <button class="filter-btn" onclick="filterPosts('atmosfera', this)" data-filter="atmosfera" data-hr="Atmosfera" data-en="Atmosphere">Atmosfera</button>
+    <button class="filter-btn" onclick="filterPosts('recepti', this)" data-filter="recepti" data-hr="Recepti" data-en="Recipes">Recepti</button>
+    <button class="filter-btn" onclick="filterPosts('uspomene', this)" data-filter="uspomene" data-hr="Uspomene" data-en="Memories">Uspomene</button>
   </div>
   <section class="blog-section scroll-reveal">
     <div class="blog-grid" id="blog-grid"></div>
@@ -1606,7 +1607,7 @@ footer { border-top: 1px solid var(--line-soft); }
     <a href="https://www.facebook.com/Bozic.ChristmasWish.hr" target="_blank">Facebook</a>
     <a href="https://www.instagram.com/christmas_wish2" target="_blank">Instagram</a>
     <a href="https://www.youtube.com/@ChristmasWishHR" target="_blank">YouTube</a>
-    <a onclick="showView('privacy')" id="nav-privacy" data-hr="Pravila privatnosti" data-en="Privacy Policy" style="cursor: pointer;">Pravila privatnosti</a>
+    <a onclick="showView('privacy')" id="nav-privacy" data-path="pravila-privatnosti" data-hr="Pravila privatnosti" data-en="Privacy Policy" style="cursor: pointer;">Pravila privatnosti</a>
     <a href="mailto:bozic.christmas@gmail.com">bozic.christmas@gmail.com</a>
   </div>
   <div class="footer-copy">
@@ -1647,13 +1648,13 @@ function cardHTML(p) {
           <span class="blog-card-category">${p.categoryLabel}</span>
           <span class="blog-card-date">${p.date}</span>
         </div>
-        <h3 class="blog-card-title">${p.title}</h3>
+        <h3 class="blog-card-title"><a class="route-link" href="${IS_HTTP ? postPath(p.id) : '#' + postPath(p.id)}">${p.title}</a></h3>
         <div class="blog-card-excerpt-wrapper">
           <div class="blog-card-excerpt">${p.excerpt}</div>
         </div>
         <div style="margin-top: 15px; display: flex; gap: 10px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px;">
           <button class="btn-action" style="padding: 6px 12px; border: 1px solid var(--gold); background: none; color: var(--gold); border-radius: 20px; cursor: pointer; font-family:'Jost',sans-serif; font-size: 0.75rem; font-weight:600;" onclick="event.stopPropagation(); this.style.backgroundColor='var(--pine)'; this.style.color='white'; this.style.borderColor='var(--pine)'; this.textContent='❤ Lajkano'">❤ Lajkaj</button>
-          <button class="btn-action" style="padding: 6px 12px; border: 1px solid var(--gold); background: none; color: var(--gold); border-radius: 20px; cursor: pointer; font-family:'Jost',sans-serif; font-size: 0.75rem; font-weight:600;" onclick="event.stopPropagation(); alert('Hvala na dijeljenju ove objave!');">➦ Podijeli</button>
+          <button class="btn-action" style="padding: 6px 12px; border: 1px solid var(--gold); background: none; color: var(--gold); border-radius: 20px; cursor: pointer; font-family:'Jost',sans-serif; font-size: 0.75rem; font-weight:600;" onclick="event.stopPropagation(); sharePost(${p.id}, this)">➦ Podijeli</button>
         </div>
       </div>
     </div>`;
@@ -1666,62 +1667,189 @@ function renderGrid(filter, targetId) {
   if (window.initObserver) window.initObserver();
 }
 
-function showView(name) {
-  // Iframeovi se ne resetiraju - nepotrebno usporava
-
+function activateView(name) {
   document.querySelectorAll('.view').forEach(v => {
     v.classList.remove('active');
   });
-  
+
   const nextView = document.getElementById('view-' + name);
   nextView.style.animation = 'none';
-  nextView.offsetHeight; 
+  nextView.offsetHeight;
   nextView.style.animation = null;
   nextView.classList.add('active');
-  
+
   document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
   const navEl = document.getElementById('nav-' + name);
   if (navEl) navEl.classList.add('active');
-  
+
   window.scrollTo({top: 0, behavior: 'smooth'});
+  prepareView(name);
+}
 
-  // Napuštamo objavu — vrati adresu na čistu naslovnicu (bez /p/N.html i bez #post-N)
-  if (name !== 'post' && (isPostPath() || /^#post-\d+$/.test(location.hash))) {
-    try { history.replaceState(null, '', isPostPath() ? '/' + location.search : location.pathname + location.search); } catch (e) {}
-  }
-
+function prepareView(name) {
   if (name === 'blog') renderGrid('sve', 'blog-grid');
-  
+
   if (name === 'live') {
     const liveVideo = document.getElementById('live-santa-iframe');
     if(liveVideo && !liveVideo.src.includes('autoplay=1')) {
         liveVideo.src = "https://www.youtube.com/embed/Cp4RRAEgpeU?autoplay=1&mute=1";
     }
   }
-  
+
   if (window.initObserver) window.initObserver();
 }
 
-// Poseban link svake objave za dijeljenje (stranica p/N.html ima vlastite Open Graph oznake)
+// Prebacivanje na sekciju (i po želji kategoriju). Adresa u pregledniku postaje poseban link,
+// npr. /blog.html, /blog/tradicija.html, /adventski-kalendar.html
+function showView(name, filter) {
+  if (name === 'post') { activateView('post'); return; }
+  activateView(name);
+  const f = applyViewFilter(name, filter || 'sve');
+  setUrl(sectionPath(name, f));
+  setPageMeta(metaForRoute({ view: name, filter: f }));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   POSEBNI LINKOVI — svaka sekcija, kategorija i objava ima vlastitu adresu
+     /blog.html                      sekcija
+     /blog/tradicija.html            kategorija unutar sekcije
+     /p/prva-svijeca-adventa.html    objava (adresa iz naslova)
+   Sekcije se čitaju iz izbornika (data-path), kategorije iz gumba (data-filter),
+   a objave iz popisa `posts`. Novo dodano dobiva link samo od sebe; pokreni build.mjs
+   (ili ga pokreće GitHub Action) da nastanu i stvarne stranice za dijeljenje.
+   ═══════════════════════════════════════════════════════════════════════════ */
 const SITE_URL = 'https://christmaswish.github.io';
+const IS_HTTP = /^https?:$/.test(location.protocol);
 let currentPostId = null;
-function postPath(id) { return '/p/' + id + '.html'; }
+let routeKey = '';
+
+(function () {
+  // Zadani (naslovnica) meta podaci — build ih ubacuje u svaku generiranu stranicu
+  if (!window.HOME_META) {
+    const g = (s, a) => { const el = document.querySelector(s); return el ? el.getAttribute(a) : ''; };
+    window.HOME_META = { title: document.title, desc: g('meta[name="description"]', 'content'), image: g('meta[property="og:image"]', 'content') };
+  }
+})();
+
+function slugify(s) {
+  return String(s).toLowerCase()
+    .replace(/đ/g, 'dj')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' i ')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// Adresa objave dolazi iz naslova (ili iz polja slug ako ga objava ima). Ako dvije objave
+// imaju isti naslov, druga dobiva i broj. Stari linkovi /p/13.html i dalje rade.
+const postSlugs = (() => {
+  const used = {}, map = {};
+  posts.forEach(p => {
+    let s = p.slug || slugify(p.title) || ('objava-' + p.id);
+    if (used[s]) s += '-' + p.id;
+    used[s] = true;
+    map[p.id] = s;
+  });
+  return map;
+})();
+
+function postPath(id) { return '/p/' + postSlugs[id] + '.html'; }
 function postShareUrl(id) { return SITE_URL + postPath(id); }
-function isPostPath() { return /^\/p\/\d+\.html$/.test(location.pathname); }
+
+function sectionSlug(name) {
+  const el = document.getElementById('nav-' + name);
+  const p = el ? el.getAttribute('data-path') : null;
+  return p === null ? name : p;
+}
+function sectionPath(name, filter) {
+  if (name === 'home') return '/';
+  return '/' + sectionSlug(name) + (filter && filter !== 'sve' ? '/' + filter : '') + '.html';
+}
+function viewNameFromSlug(slug) {
+  let found = null;
+  document.querySelectorAll('a[data-path]').forEach(a => {
+    if (a.getAttribute('data-path') === slug) found = a.id.replace(/^nav-/, '');
+  });
+  if (!found && slug !== 'post' && document.getElementById('view-' + slug)) found = slug;
+  return found;
+}
+function postIdFromSlug(slug) {
+  if (/^\d+$/.test(slug) && posts.some(p => p.id === +slug)) return +slug;
+  for (const id in postSlugs) if (postSlugs[id] === slug) return +id;
+  return null;
+}
+
+function currentKey() { return IS_HTTP ? location.pathname : location.hash; }
+function setUrl(path, replace) {
+  const target = IS_HTTP ? path : '#' + path;
+  if (currentKey() !== target) {
+    try { (replace ? history.replaceState : history.pushState).call(history, null, '', target); } catch (e) {}
+  }
+  routeKey = currentKey();
+}
+
+function plainText(html) {
+  const t = String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return t.length > 200 ? t.slice(0, 197).replace(/\s+\S*$/, '') + '…' : t;
+}
+
+// Naslov, opis i slika za svaku adresu (isto što build upisuje u stranice za dijeljenje)
+function metaForRoute(r) {
+  const home = window.HOME_META;
+  if (r.view === 'post') {
+    const p = posts.find(x => x.id === r.id);
+    return { title: p.title + ' | Christmas Wish', desc: plainText(p.excerpt), path: postPath(p.id),
+             image: p.image ? SITE_URL + '/' + p.image : home.image, type: 'article' };
+  }
+  if (r.view === 'home') return { title: home.title, desc: home.desc, path: '/', image: home.image, type: 'website' };
+  const nav = document.getElementById('nav-' + r.view);
+  const label = nav ? (nav.getAttribute('data-hr') || nav.textContent.trim()) : r.view;
+  const d = document.querySelector('#view-' + r.view + ' p[data-hr]');
+  let title = label;
+  if (r.filter && r.filter !== 'sve') {
+    const b = document.querySelector('#view-' + r.view + ' .filter-btn[data-filter="' + r.filter + '"]');
+    const fl = b ? b.getAttribute('data-hr') : r.filter;
+    if (fl !== label) title = label + ': ' + fl;
+  }
+  return { title: title + ' | Christmas Wish', desc: d ? d.getAttribute('data-hr') : home.desc,
+           path: sectionPath(r.view, r.filter), image: home.image, type: 'website' };
+}
+function setPageMeta(m) {
+  if (!m) return;
+  const url = SITE_URL + m.path;
+  document.title = m.title;
+  const put = (sel, attr, v) => { const el = document.querySelector(sel); if (el && v) el.setAttribute(attr, v); };
+  put('meta[name="description"]', 'content', m.desc);
+  put('link[rel="canonical"]', 'href', url);
+  put('meta[property="og:type"]', 'content', m.type);
+  put('meta[property="og:title"]', 'content', m.title);
+  put('meta[property="og:description"]', 'content', m.desc);
+  put('meta[property="og:image"]', 'content', m.image);
+  put('meta[property="og:url"]', 'content', url);
+  put('meta[name="twitter:title"]', 'content', m.title);
+  put('meta[name="twitter:description"]', 'content', m.desc);
+  put('meta[name="twitter:image"]', 'content', m.image);
+}
+
+// Gumb Podijeli na kartici bloga: izbornik za dijeljenje na mobitelu, inače kopira link
+function sharePost(id, btn) {
+  const url = postShareUrl(id);
+  const post = posts.find(p => p.id === id);
+  if (navigator.share) { navigator.share({ title: post.title, url: url }).catch(() => {}); return; }
+  const old = btn.textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    btn.textContent = '✓ Link kopiran';
+    setTimeout(() => { btn.textContent = old; }, 2000);
+  }).catch(() => { window.prompt('Kopiraj link:', url); });
+}
 
 function showPost(id, fromHistory) {
   const post = posts.find(p => p.id === id);
   if (!post) { showView('blog'); return; }
   currentPostId = id;
 
-  // Adresa u pregledniku postaje čisti link objave: https://christmaswish.github.io/p/13.html
-  // (bez # i bez ponovnog učitavanja). Lokalno (file://) koristi se #post-N kao rezerva.
-  const clean = /^https?:$/.test(location.protocol);
-  const target = clean ? postPath(id) : '#post-' + id;
-  const current = clean ? location.pathname + location.hash : location.hash;
-  if (current !== target) {
-    try { (fromHistory ? history.replaceState : history.pushState).call(history, null, '', target); } catch (e) {}
-  }
+  // Adresa u pregledniku postaje poseban link objave: /p/naslov-objave.html
+  setUrl(postPath(id), !!fromHistory);
+  setPageMeta(metaForRoute({ view: 'post', id: id }));
 
   document.getElementById('post-cat').textContent = post.categoryLabel;
   document.getElementById('post-date').textContent = post.date;
@@ -1779,33 +1907,77 @@ function copyPostLink() {
   });
 }
 
-// Usmjeravanje prema adresi: /p/N.html (ili stari #post-N) otvara objavu;
-// radi za izravne linkove i za gumb Natrag/Naprijed u pregledniku.
-function postIdFromUrl() {
-  const m = location.pathname.match(/^\/p\/(\d+)\.html$/) || location.hash.match(/^#post-(\d+)$/);
-  return m ? parseInt(m[1], 10) : null;
-}
-function routeFromUrl() {
-  const id = postIdFromUrl();
-  if (id !== null) {
-    showPost(id, true);
-  } else if (document.getElementById('view-post').classList.contains('active')) {
-    showView('blog');
+// Usmjeravanje prema adresi: otvara pravu sekciju, kategoriju ili objavu
+// (izravni linkovi, gumbi Natrag/Naprijed, stari linkovi /p/13.html i #post-13).
+function parseRoute() {
+  const hm = location.hash.match(/^#post-(\d+)$/);
+  if (hm && posts.some(p => p.id === +hm[1])) return { view: 'post', id: +hm[1] };
+  const raw = IS_HTTP ? location.pathname : location.hash.replace(/^#/, '');
+  const seg = raw.split('/').filter(Boolean)
+    .map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } })
+    .map(s => s.replace(/\.html?$/i, ''));
+  if (!seg.length || (seg.length === 1 && seg[0] === 'index')) return { view: 'home' };
+  if (seg[0] === 'p' && seg[1]) {
+    const id = postIdFromSlug(seg[1]);
+    return id !== null ? { view: 'post', id: id } : { view: 'blog', filter: 'sve', redirected: true };
   }
+  const name = viewNameFromSlug(seg[0]);
+  if (name) return { view: name, filter: seg[1] || 'sve' };
+  return { view: 'home', redirected: true };
 }
-window.addEventListener('popstate', routeFromUrl);
+
+function applyViewFilter(name, filter) {
+  const btns = document.querySelectorAll('#view-' + name + ' .filter-btn[data-filter]');
+  if (!btns.length) return 'sve';
+  let btn = null, all = null;
+  btns.forEach(b => { if (b.dataset.filter === filter) btn = b; if (b.dataset.filter === 'sve') all = b; });
+  if (!btn) { filter = 'sve'; btn = all; }
+  if (name === 'blog') filterPosts(filter, btn, true);
+  else if (name === 'galerija') filterGallery(filter, btn, true);
+  else if (name === 'video') filterVideos(filter, btn, true);
+  else { btns.forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); }
+  return filter;
+}
+
+function navigateFilter(view, filter) {
+  setUrl(sectionPath(view, filter));
+  setPageMeta(metaForRoute({ view: view, filter: filter }));
+}
+
+function applyRoute(initial) {
+  const r = parseRoute();
+  if (r.view === 'post') { showPost(r.id, true); return; }
+  const el = document.getElementById('view-' + r.view);
+  if (initial && el.classList.contains('active')) prepareView(r.view); else activateView(r.view);
+  const f = applyViewFilter(r.view, r.filter || 'sve');
+  if (IS_HTTP || !r.redirected) setUrl(sectionPath(r.view, f), true);
+  setPageMeta(metaForRoute({ view: r.view, filter: f }));
+}
+
+window.addEventListener('popstate', () => { if (currentKey() !== routeKey) applyRoute(false); });
 document.addEventListener('DOMContentLoaded', () => {
-  if (postIdFromUrl() !== null) routeFromUrl();
+  // Izbornik i naslovi kartica su pravi linkovi (desni klik → Kopiraj adresu, otvori u novoj kartici),
+  // a običan klik i dalje radi bez ponovnog učitavanja stranice.
+  document.querySelectorAll('a[data-path]').forEach(a => {
+    const name = a.id.replace(/^nav-/, '');
+    a.setAttribute('href', (IS_HTTP ? '' : '#') + sectionPath(name));
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-path], a.route-link');
+    if (a && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) e.preventDefault();
+  });
+  applyRoute(true);
 });
 
-function filterPosts(filter, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+function filterPosts(filter, btn, silent) {
+  document.querySelectorAll('#view-blog .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
   renderGrid(filter, 'blog-grid');
+  if (!silent) navigateFilter('blog', filter);
 }
 
 // LOGIKA ZA GALERIJU I LIGHTBOX
-function filterGallery(cat, btn) {
+function filterGallery(cat, btn, silent) {
   const buttons = document.querySelectorAll('#view-galerija .filter-btn');
   buttons.forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -1822,6 +1994,7 @@ function filterGallery(cat, btn) {
       }
     }
   });
+  if (!silent) navigateFilter('galerija', cat);
 }
 
 function openLightbox(src) {
@@ -1990,10 +2163,13 @@ function renderVideoGrid(filter) {
     : '<p style="color:rgba(255,255,255,0.5);font-family:\'Jost\',sans-serif;">Trenutno nema videa u ovoj kategoriji.</p>';
 }
 
-function filterVideos(filter, btn) {
+let currentVideoFilter = 'sve';
+function filterVideos(filter, btn, silent) {
+  currentVideoFilter = filter;
   document.querySelectorAll('#view-video .filter-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  renderVideoGrid(filter);
+  if (allVideosData.length) renderVideoGrid(filter);
+  if (!silent) navigateFilter('video', filter);
 }
 
 function loadYouTubeVideos() {
@@ -2023,7 +2199,7 @@ function loadYouTubeVideos() {
       Promise.all(videos.map(v => detectVideoType(v.id).then(type => ({ ...v, type }))))
         .then(classified => {
           allVideosData = classified;
-          renderVideoGrid('sve');
+          renderVideoGrid(currentVideoFilter);
         });
     })
     .catch(() => {
@@ -2035,7 +2211,7 @@ function loadYouTubeVideos() {
       const homeGrid = document.getElementById('home-video-grid');
       if (homeGrid) homeGrid.innerHTML = fallback.map(v => videoWrapperHTML(v.id, v.title)).join('');
       allVideosData = fallback;
-      renderVideoGrid('sve');
+      renderVideoGrid(currentVideoFilter);
     });
 }
 
